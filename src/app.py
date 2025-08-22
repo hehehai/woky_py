@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from redis import Redis
 
 from src.api import router
+from src.config import settings
 from src.exception_handlers import add_exception_handlers
 from src.kit.db.postgres import (
     AsyncEngine,
@@ -21,7 +22,7 @@ from src.middlewares import LogCorrelationIdMiddleware
 from src.openapi import OPENAPI_PARAMETERS, APITag
 from src.postgres import AsyncSessionMiddleware, create_async_engine, create_sync_engine
 from src.redis import create_redis
-from src.healthz.route import router as health_router
+from src.routes.healthz.route import router as health_router
 
 log: Logger = structlog.get_logger()
 
@@ -59,7 +60,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[State]:
 
     redis = create_redis("app")
 
-    log.info("Woky API started")
+    log.info(f"Woky API started on {settings.ENV.value}")
 
     yield {
         "async_engine": async_engine,

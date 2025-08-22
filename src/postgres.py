@@ -18,9 +18,6 @@ ProcessName: TypeAlias = Literal["app", "worker", "scheduler", "script"]
 
 
 def create_async_engine(process_name: ProcessName) -> AsyncEngine:
-    print(
-        f"Creating async engine for {settings.ENV.value}.{process_name} with debug: {settings.get_postgres_dsn('asyncpg')}"
-    )
     return _create_async_engine(
         dsn=str(settings.get_postgres_dsn("asyncpg")),
         application_name=f"{settings.ENV.value}.{process_name}",

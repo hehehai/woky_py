@@ -12,8 +12,6 @@ class Environment(StrEnum):
 
 env = Environment(os.getenv("WOKY_ENV", Environment.development))
 
-print(f"Environment: {env}")
-
 
 class Settings(BaseSettings):
     ENV: Environment = Environment.development
